@@ -1,0 +1,22 @@
+<div class="admin-topbar">
+  <div>
+    <p><span class="pill pill-sky"><%= @article.category %></span></p>
+    <h1><%= @article.title %></h1>
+    <p>Atualizado <%= l(@article.updated_at, format: :long) %></p>
+  </div>
+  <%= link_to "Editar", edit_admin_knowledge_article_path(@article), class: "btn btn-primary" %>
+</div>
+
+<div class="card">
+  <% if @article.summary.present? %>
+    <div class="card-tinted" style="margin: -1.5rem -1.5rem 1.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border: none;">
+      <strong>Resumo:</strong> <%= @article.summary %>
+    </div>
+  <% end %>
+  <%= simple_format(@article.content) %>
+  <div style="margin-top: 1.5rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+    <% @article.tag_list.each do |tag| %>
+      <span class="pill"><%= tag %></span>
+    <% end %>
+  </div>
+</div>

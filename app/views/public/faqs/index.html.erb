@@ -1,0 +1,67 @@
+<% @page_title = "Perguntas frequentes" %>
+
+<section class="section-band" style="padding-top: 1rem;">
+  <div class="section-header">
+    <div>
+      <span class="hero-eyebrow">📖 Base pública</span>
+      <h2>Perguntas frequentes</h2>
+      <p>Confere se sua dúvida já está respondida aqui — em segundos.</p>
+    </div>
+    <%= link_to chat_path, class: "btn btn-primary btn-sm" do %>
+      💬 Falar com a Malu
+    <% end %>
+  </div>
+
+  <%= form_with url: faqs_path, method: :get, local: true, class: "faq-toolbar" do |f| %>
+    <%= f.search_field :q, value: @query, placeholder: "Buscar por palavra-chave..." %>
+    <%= f.hidden_field :category, value: @selected_category %>
+    <%= f.submit "Buscar", class: "btn btn-secondary" %>
+    <% if @query.present? || @selected_category.present? %>
+      <%= link_to "Limpar", faqs_path, class: "btn btn-ghost btn-sm" %>
+    <% end %>
+  <% end %>
+
+  <div class="faq-categories" style="margin-bottom: 1.5rem;">
+    <%= link_to "Todas", faqs_path(q: @query), class: ("active" if @selected_category.blank?) %>
+    <% @categories.each do |cat| %>
+      <%= link_to cat, faqs_path(category: cat, q: @query), class: ("active" if @selected_category == cat) %>
+    <% end %>
+  </div>
+
+  <% if @faqs.empty? %>
+    <div class="empty-state">
+      <h3>Não encontramos nenhuma pergunta.</h3>
+      <p>Pode ser uma dúvida específica do seu caso. Que tal conversar diretamente com a Malu?</p>
+      <%= link_to "💬 Iniciar conversa", chat_path, class: "btn btn-primary" %>
+    </div>
+  <% else %>
+    <div class="faq-list">
+      <% @faqs.each do |faq| %>
+        <details class="faq-item">
+          <summary>
+            <span><%= faq.question %></span>
+            <span class="pill pill-sky" style="margin-right: 1rem;"><%= faq.category %></span>
+          </summary>
+          <div class="faq-body">
+            <%= simple_format(faq.answer) %>
+            <div class="faq-meta">
+              <span>👍 <%= faq.helpful_count %> beneficiários acharam útil</span>
+            </div>
+          </div>
+        </details>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+
+<section class="section-band tinted">
+  <div class="section-header">
+    <div>
+      <h2>Não achou?</h2>
+      <p>A Malu também consulta a base de conhecimento e encaminha pra um humano se precisar.</p>
+    </div>
+    <%= link_to chat_path, class: "btn btn-primary" do %>
+      💬 Falar com a Malu
+    <% end %>
+  </div>
+</section>

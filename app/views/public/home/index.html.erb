@@ -1,0 +1,120 @@
+<% @page_title = "Sua assistente virtual de saúde bucal" %>
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">🦷 Ficticiodonto · Atendimento 24h</span>
+    <h1>Olá, eu sou a <strong>Malu</strong>.<br>Vamos cuidar do seu sorriso?</h1>
+    <p class="lead">
+      Tira dúvidas sobre planos, horários, locais e carências em segundos.
+      Quando o caso pede um humano, encaminho você direto pro setor certo —
+      sem fila, sem volta, sem você ficar perdido.
+    </p>
+    <div class="hero-actions">
+      <%= link_to chat_path, class: "btn btn-primary" do %>
+        <span>💬</span> Iniciar conversa
+      <% end %>
+      <%= link_to faqs_path, class: "btn btn-secondary" do %>
+        Ver perguntas frequentes
+      <% end %>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-ink-500);">
+      🔒 Conversa criptografada · 📍 Atendimento em todo o estado · ⚡ Resposta em até 3 segundos
+    </p>
+  </div>
+
+  <aside class="hero-card" aria-label="Pré-visualização da conversa com a Malu">
+    <div class="chat-header" style="border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1rem;">
+      <div class="malu-avatar">M</div>
+      <div class="meta">
+        <h3>Malu</h3>
+        <span class="status">Online agora</span>
+      </div>
+    </div>
+    <div class="hero-chat">
+      <div class="bubble malu">Oi! Posso te ajudar com algo da Ficticiodonto?</div>
+      <div class="bubble user">Quanto custa o plano familiar?</div>
+      <div class="bubble malu">A partir de R$ 129,90/mês para até 4 pessoas. Quer que eu mostre os benefícios?</div>
+      <div class="bubble user">Sim, e tenho dúvida sobre carência também.</div>
+      <div class="bubble malu">Perfeito! Vou te explicar os dois pontos. 💚</div>
+    </div>
+  </aside>
+</section>
+
+<section class="features">
+  <div class="feature-card icon-mint">
+    <div class="icon-bubble">⚡</div>
+    <h3>Resposta imediata</h3>
+    <p>Sem espera, sem horário comercial. A Malu está disponível 24 horas pra dúvidas mais comuns.</p>
+  </div>
+  <div class="feature-card icon-sky">
+    <div class="icon-bubble">🧭</div>
+    <h3>Caminho certo</h3>
+    <p>Quando o assunto é financeiro, comercial ou ouvidoria, encaminhamos direto pro especialista certo.</p>
+  </div>
+  <div class="feature-card icon-cyan">
+    <div class="icon-bubble">💚</div>
+    <h3>Tom acolhedor</h3>
+    <p>Atendimento humanizado, simples e sem jargão. Você fala como falaria com qualquer pessoa.</p>
+  </div>
+</section>
+
+<section class="section-band tinted">
+  <div class="section-header">
+    <div>
+      <h2>Como funciona em 4 passos</h2>
+      <p>Simples assim — começa e termina dentro do chat, com você no controle.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><strong>Você abre o chat</strong><p>Sem cadastro nem login. Direto.</p></div>
+    <div class="step"><div class="step-num">2</div><strong>A Malu entende sua dor</strong><p>Lê o que você escreve e identifica a intenção.</p></div>
+    <div class="step"><div class="step-num">3</div><strong>Resolve ou encaminha</strong><p>FAQ, base interna ou setor especializado.</p></div>
+    <div class="step"><div class="step-num">4</div><strong>Confirma a resolução</strong><p>Antes de encerrar, ela pergunta se ficou tudo certo.</p></div>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-header">
+    <div>
+      <h2>Perguntas que a Malu já responde sozinha</h2>
+      <p>Sua dúvida pode estar entre as <%= @faq_count %> perguntas frequentes da nossa base.</p>
+    </div>
+    <%= link_to "Ver todas →", faqs_path, class: "btn btn-ghost btn-sm" %>
+  </div>
+  <div class="features">
+    <% FaqEntry.published.ordered.first(3).each do |faq| %>
+      <div class="feature-card">
+        <div class="pill pill-sky"><%= faq.category %></div>
+        <h3 style="margin-top: 0.85rem;"><%= faq.question %></h3>
+        <p><%= truncate(faq.answer, length: 140) %></p>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="section-band tinted">
+  <div class="section-header">
+    <div>
+      <h2>Setores conectados ao chat</h2>
+      <p>Quando precisa, a Malu fala diretamente com o setor responsável e te entrega lá.</p>
+    </div>
+  </div>
+  <div class="sector-grid">
+    <% @sectors.each do |sector| %>
+      <div class="sector-card card kind-<%= sector.slug %>">
+        <div class="header">
+          <div class="icon-bubble">
+            <%= {comercial: "💼", financeiro: "💰", sac: "🎧"}[sector.slug.to_sym] %>
+          </div>
+          <h3 style="margin: 0;"><%= sector.name %></h3>
+        </div>
+        <p style="color: var(--color-ink-500); margin-top: 0.5rem;"><%= sector.description %></p>
+        <div class="data-list">
+          <strong>📞 <%= sector.contact_phone %></strong><br>
+          📧 <%= sector.contact_email %><br>
+          🕒 <%= sector.business_hours %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

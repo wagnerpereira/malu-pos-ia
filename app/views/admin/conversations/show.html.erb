@@ -1,0 +1,71 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Conversa #<%= @conversation.id %></h1>
+    <p>
+      <%= render "status_pill", conversation: @conversation %>
+      · iniciada em <%= l(@conversation.started_at, format: :long) %>
+    </p>
+  </div>
+  <%= link_to "← Voltar", admin_conversations_path, class: "btn btn-ghost" %>
+</div>
+
+<div class="conv-detail">
+  <div class="card" style="padding: 0;">
+    <div style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--color-ink-100); background: var(--color-ink-50);">
+      <strong>🗨️ Histórico de mensagens</strong>
+    </div>
+    <div class="chat-window" style="padding: 1.5rem; height: auto; max-height: 600px;">
+      <% @conversation.messages.each do |message| %>
+        <div class="message-row <%= message.role %>">
+          <% if message.role == "assistant" %>
+            <div class="malu-avatar malu-avatar-sm" aria-hidden="true">M</div>
+          <% end %>
+          <div>
+            <div class="message-bubble"><%= simple_format(message.content) %></div>
+            <% if message.intent.present? %>
+              <div class="message-time">
+                <%= message.role == "assistant" ? "Malu" : "Beneficiário" %>
+                · intent: <code><%= message.intent %></code>
+                · <%= l(message.created_at, format: :short) %>
+              </div>
+            <% else %>
+              <div class="message-time"><%= l(message.created_at, format: :short) %></div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h3>Resumo</h3>
+      <dl class="conv-meta">
+        <dt>Beneficiário</dt>
+        <dd><%= @conversation.beneficiary_name.presence || "Visitante anônimo" %></dd>
+        <dt>Localização</dt>
+        <dd><%= [@conversation.location_city, @conversation.location_state].compact.join(" · ").presence || "—" %></dd>
+        <dt>Iniciada</dt>
+        <dd><%= l(@conversation.started_at, format: :long) %></dd>
+        <dt>Encerrada</dt>
+        <dd><%= @conversation.ended_at ? l(@conversation.ended_at, format: :long) : "Em andamento" %></dd>
+        <dt>Desfecho</dt>
+        <dd><%= @conversation.resolution_label %></dd>
+        <dt>Setor</dt>
+        <dd><%= @conversation.sector&.name || "—" %></dd>
+        <dt>Beneficiário satisfeito?</dt>
+        <dd>
+          <% if @conversation.user_satisfied == true %>
+            ✅ Sim
+          <% elsif @conversation.user_satisfied == false %>
+            ❌ Não
+          <% else %>
+            —
+          <% end %>
+        </dd>
+        <dt>Mensagens</dt>
+        <dd><%= @conversation.messages.size %></dd>
+      </dl>
+    </div>
+  </aside>
+</div>

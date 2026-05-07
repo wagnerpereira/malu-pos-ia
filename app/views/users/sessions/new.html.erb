@@ -1,0 +1,32 @@
+<div class="logo-bubble">🦷</div>
+<h2>Entrar no painel</h2>
+<p>Informe seu email cadastrado e enviaremos um link mágico para acessar.</p>
+
+<% if flash[:demo_magic_link].present? %>
+  <div class="card-tinted" style="margin: 1rem 0; padding: 1rem; text-align: left; border-radius: 14px;">
+    <strong>🎬 Modo demonstração</strong>
+    <p style="margin: 0.5rem 0; font-size: 0.85rem; color: var(--color-ink-700);">
+      Em produção sem SMTP configurado, geramos o link diretamente:
+    </p>
+    <a href="<%= flash[:demo_magic_link] %>" class="btn btn-primary btn-block" style="margin-top: 0.75rem;">
+      Entrar agora →
+    </a>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-ink-500);">
+      O link expira em 20 minutos.
+    </p>
+  </div>
+<% end %>
+
+<%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <div class="form-group">
+    <%= f.input :email, label: "Email", required: true, autofocus: true,
+        input_html: { autocomplete: "email", placeholder: "voce@ficticiodonto.coop.br" } %>
+  </div>
+
+  <%= f.submit "Enviar link de acesso", class: "btn btn-primary btn-block" %>
+<% end %>
+
+<p style="margin-top: 1rem; font-size: 0.85rem;">
+  💡 <strong>Demo:</strong> use <code>admin@ficticiodonto.coop.br</code>.<br>
+  Em desenvolvimento, abra <a href="/letter_opener" target="_blank">/letter_opener</a> para ler o email.
+</p>

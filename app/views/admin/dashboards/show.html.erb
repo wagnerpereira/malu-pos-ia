@@ -1,0 +1,104 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Painel da Malu</h1>
+    <p>Visão geral dos atendimentos e direcionamentos · últimos <%= @period %> dias</p>
+  </div>
+  <%= form_with url: admin_dashboard_path, method: :get, local: true, class: "filter-bar" do |f| %>
+    <%= f.select :period,
+        options_for_select([["Últimos 7 dias", 7], ["Últimos 30 dias", 30], ["Últimos 90 dias", 90]], @period),
+        {}, onchange: "this.form.submit()" %>
+  <% end %>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi kpi-mint">
+    <p class="kpi-label">Contatos no período</p>
+    <p class="kpi-value"><%= @kpi[:total] %></p>
+    <p class="kpi-trend">💬 conversas iniciadas</p>
+  </div>
+  <div class="kpi kpi-sky">
+    <p class="kpi-label">Resolvidos pela Malu</p>
+    <p class="kpi-value"><%= @kpi[:resolved_faq] + @kpi[:resolved_knowledge] %></p>
+    <p class="kpi-trend">FAQ + base de conhecimento</p>
+  </div>
+  <div class="kpi kpi-cyan">
+    <p class="kpi-label">Encaminhados</p>
+    <p class="kpi-value"><%= @kpi[:redirected] %></p>
+    <p class="kpi-trend">Comercial · Financeiro · SAC</p>
+  </div>
+  <div class="kpi kpi-warn">
+    <p class="kpi-label">Taxa de auto-resolução</p>
+    <p class="kpi-value"><%= @resolution_rate %>%</p>
+    <p class="kpi-trend">resolvido sem intervenção humana</p>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="chart-block">
+    <h3>📈 Contatos por dia</h3>
+    <p class="helper">Volume diário de conversas iniciadas no chat.</p>
+    <%= line_chart @contacts_per_day, height: "260px", colors: ["#8bd3f2"], curve: true, points: false, library: { backgroundColor: "transparent" } %>
+  </div>
+  <div class="chart-block">
+    <h3>🥧 Como foram resolvidas</h3>
+    <p class="helper">Distribuição dos atendimentos por desfecho.</p>
+    <%= pie_chart @resolution_breakdown, height: "260px", donut: true, colors: ["#a5f4d9", "#8bd3f2", "#96e1e6", "#c5d3df"] %>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="chart-block">
+    <h3>🧭 Encaminhamentos por setor</h3>
+    <p class="helper">Setores que mais receberam direcionamentos da Malu.</p>
+    <% if @sector_routing.any? %>
+      <%= column_chart @sector_routing, height: "240px", colors: ["#8bd3f2"] %>
+    <% else %>
+      <div class="empty-state">Nenhum encaminhamento ainda no período.</div>
+    <% end %>
+  </div>
+  <div class="chart-block">
+    <h3>📍 Onde estão os beneficiários</h3>
+    <p class="helper">Top localidades nos contatos do período.</p>
+    <% if @top_locations.any? %>
+      <table class="data-table">
+        <thead><tr><th>Cidade</th><th>UF</th><th style="text-align:right">Contatos</th></tr></thead>
+        <tbody>
+          <% @top_locations.each do |(city, state), count| %>
+            <tr><td><%= city %></td><td><%= state %></td><td style="text-align:right"><strong><%= count %></strong></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty-state">Sem dados de localização ainda.</div>
+    <% end %>
+  </div>
+</div>
+
+<div class="chart-block" style="margin-top: 1.5rem;">
+  <h3>🕐 Conversas mais recentes</h3>
+  <p class="helper">Últimas 8 conversas registradas no sistema.</p>
+  <% if @recent_conversations.any? %>
+    <table class="data-table">
+      <thead>
+        <tr><th>Quando</th><th>Beneficiário</th><th>Status</th><th>Setor</th><th>Cidade</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% @recent_conversations.each do |conv| %>
+          <tr>
+            <td><%= l(conv.started_at, format: :short) %></td>
+            <td><%= conv.beneficiary_name.presence || "Visitante" %></td>
+            <td><%= render "admin/conversations/status_pill", conversation: conv %></td>
+            <td><%= conv.sector&.name || "—" %></td>
+            <td><%= conv.location_city.presence || "—" %></td>
+            <td><%= link_to "Ver →", admin_conversation_path(conv) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      <h3>Nenhuma conversa ainda</h3>
+      <p>Quando os beneficiários começarem a usar o chat, os atendimentos aparecem aqui.</p>
+    </div>
+  <% end %>
+</div>

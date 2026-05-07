@@ -1,0 +1,6 @@
+<% user_msg = @conversation.messages.from_user.last %>
+<% malu_msg = @conversation.messages.from_malu.last %>
+
+<%= turbo_stream.append "chat-window", partial: "messages/message", locals: { message: user_msg } if user_msg %>
+<%= turbo_stream.append "chat-window", partial: "messages/message", locals: { message: malu_msg } if malu_msg %>
+<%= turbo_stream.replace "chat-typing-slot", "<div id=\"chat-typing-slot\"></div>".html_safe %>

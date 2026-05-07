@@ -1,0 +1,29 @@
+<% magic_link_url = user_magic_link_url(user: { email: @resource.email, token: @token }) %>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: #f4f8fb; margin: 0; padding: 32px; color: #2a4156; }
+    .card { background: white; max-width: 540px; margin: 0 auto; border-radius: 22px; padding: 40px; box-shadow: 0 18px 38px rgba(17, 36, 58, 0.12); }
+    .logo { width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, #8bd3f2, #96e1e6, #a5f4d9); display: inline-block; line-height: 56px; text-align: center; font-size: 1.6rem; margin-bottom: 16px; }
+    h1 { font-size: 1.5rem; color: #11243a; }
+    .btn { display: inline-block; background: linear-gradient(135deg, #8bd3f2, #a5f4d9); color: #11243a; padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    small { color: #5b7187; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🦷</div>
+    <h1>Olá <%= @resource.display_name %>!</h1>
+    <p>Você solicitou um link de acesso ao painel administrativo da Malu.</p>
+    <p style="margin: 32px 0;">
+      <a class="btn" href="<%= magic_link_url %>">Entrar no painel da Malu</a>
+    </p>
+    <p><small>O link expira em <%= Devise.passwordless_login_within.inspect %>.</small></p>
+    <p><small>Se você não solicitou esse acesso, pode ignorar este email com tranquilidade.</small></p>
+    <hr style="border: none; border-top: 1px solid #e5ecf2; margin: 24px 0;">
+    <p><small>Ficticiodonto · Painel da Malu</small></p>
+  </div>
+</body>
+</html>

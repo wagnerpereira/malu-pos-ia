@@ -1,0 +1,52 @@
+<div class="admin-topbar">
+  <div>
+    <h1><%= @sector.name %></h1>
+    <p><%= @sector.description %></p>
+  </div>
+  <%= link_to "Editar", edit_admin_sector_path(@sector), class: "btn btn-primary" %>
+</div>
+
+<div class="conv-detail">
+  <div>
+    <div class="card">
+      <h3>Encaminhamentos recentes</h3>
+      <% if @recent_routings.any? %>
+        <table class="data-table">
+          <thead><tr><th>Data</th><th>Beneficiário</th><th>Cidade</th><th></th></tr></thead>
+          <tbody>
+            <% @recent_routings.each do |c| %>
+              <tr>
+                <td><%= l(c.started_at, format: :short) %></td>
+                <td><%= c.beneficiary_name.presence || "Visitante" %></td>
+                <td><%= c.location_city %></td>
+                <td><%= link_to "Ver", admin_conversation_path(c) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty-state">Nenhum encaminhamento ainda para este setor.</div>
+      <% end %>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h3>Contato</h3>
+      <dl class="conv-meta">
+        <dt>Email</dt><dd><%= @sector.contact_email %></dd>
+        <dt>Telefone</dt><dd><%= @sector.contact_phone %></dd>
+        <dt>Horário</dt><dd><%= @sector.business_hours %></dd>
+        <dt>Status</dt><dd><%= @sector.active ? "Ativo" : "Inativo" %></dd>
+      </dl>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+      <h3>Palavras-chave</h3>
+      <div class="keywords">
+        <% @sector.keyword_list.each do |kw| %>
+          <span class="pill pill-cyan"><%= kw %></span>
+        <% end %>
+      </div>
+    </div>
+  </aside>
+</div>

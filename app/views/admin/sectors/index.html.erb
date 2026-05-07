@@ -1,0 +1,60 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Direcionamento por setor</h1>
+    <p>Configure quem recebe cada tipo de assunto encaminhado pela Malu.</p>
+  </div>
+  <%= link_to "+ Novo setor", new_admin_sector_path, class: "btn btn-primary" %>
+</div>
+
+<div class="sector-grid">
+  <% @sectors.each do |sector| %>
+    <article class="card sector-card kind-<%= sector.slug %>">
+      <div class="header">
+        <div class="icon-bubble">
+          <%= {comercial: "💼", financeiro: "💰", sac: "🎧"}[sector.slug.to_sym] || "🏷" %>
+        </div>
+        <div style="flex: 1;">
+          <h3 style="margin: 0;"><%= sector.name %></h3>
+          <small style="color: var(--color-ink-500);">slug: <code><%= sector.slug %></code></small>
+        </div>
+        <% if sector.active %>
+          <span class="pill pill-mint">Ativo</span>
+        <% else %>
+          <span class="pill pill-warning">Inativo</span>
+        <% end %>
+      </div>
+
+      <p style="color: var(--color-ink-500); margin-top: 0.85rem;"><%= sector.description %></p>
+
+      <div class="data-list">
+        <strong>📞 <%= sector.contact_phone %></strong><br>
+        📧 <%= sector.contact_email %><br>
+        🕒 <%= sector.business_hours %>
+      </div>
+
+      <div>
+        <small style="font-weight: 600; color: var(--color-ink-700);">Palavras-chave de direcionamento</small>
+        <div class="keywords">
+          <% sector.keyword_list.each do |kw| %>
+            <span class="pill pill-cyan"><%= kw %></span>
+          <% end %>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; margin-top: 1.25rem;">
+        <%= link_to "Editar", edit_admin_sector_path(sector), class: "btn btn-secondary btn-sm" %>
+        <%= button_to (sector.active ? "Desativar" : "Ativar"),
+            toggle_active_admin_sector_path(sector), method: :patch,
+            class: "btn btn-ghost btn-sm" %>
+      </div>
+    </article>
+  <% end %>
+</div>
+
+<% if @sectors.empty? %>
+  <div class="empty-state">
+    <h3>Nenhum setor cadastrado</h3>
+    <p>Cadastre Comercial, Financeiro e SAC para que a Malu possa encaminhar dúvidas.</p>
+    <%= link_to "+ Cadastrar setor", new_admin_sector_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

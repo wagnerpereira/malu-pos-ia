@@ -1,0 +1,116 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Persona da Malu</h1>
+    <p>Configure como a Malu se apresenta, responde e direciona os beneficiários.</p>
+  </div>
+  <%= button_to "↺ Restaurar prompt padrão",
+      admin_restore_default_malu_profile_path, method: :patch,
+      class: "btn btn-ghost btn-sm",
+      data: { turbo_confirm: "Substituir o prompt atual pelo padrão de fábrica?" } %>
+</div>
+
+<div class="profile-grid">
+  <div>
+    <%= simple_form_for @profile, url: admin_malu_profile_path, method: :patch, html: { class: "card" } do |f| %>
+      <%= f.error_notification %>
+
+      <div class="form-row">
+        <%= f.input :assistant_name, label: "Nome da assistente",
+            hint: "Como a Malu se apresenta nas conversas." %>
+        <%= f.input :model, label: "Modelo (OpenRouter)",
+            input_html: { placeholder: "openai/gpt-4o-mini" },
+            hint: "Em branco usa o default (#{OpenRouter::Config.model})." %>
+      </div>
+
+      <div class="form-row">
+        <%= f.input :temperature, as: :decimal,
+            input_html: { step: 0.1, min: 0, max: 2 },
+            hint: "0.0 = determinístico · 2.0 = muito criativo. Recomendado 0.2-0.5." %>
+        <%= f.input :max_tokens, as: :integer,
+            input_html: { min: 100, max: 4000, step: 100 },
+            hint: "Tamanho máximo da resposta (em tokens)." %>
+      </div>
+
+      <div class="form-group">
+        <%= f.input :system_prompt, as: :text,
+            label: "Prompt da persona (system message)",
+            input_html: { rows: 22, class: "prompt-editor", spellcheck: false },
+            hint: "Este texto é o coração da Malu. A base de conhecimento (FAQ + artigos + setores) é injetada automaticamente abaixo dele a cada conversa." %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Salvar alterações", class: "btn btn-primary" %>
+        <%= link_to "Cancelar", edit_admin_malu_profile_path, class: "btn btn-ghost" %>
+      </div>
+    <% end %>
+  </div>
+
+  <aside>
+    <div class="card card-tinted">
+      <h3 style="margin-top: 0;">🔍 Preview do prompt completo</h3>
+      <p style="font-size: 0.85rem; color: var(--color-ink-500); margin-bottom: 0.75rem;">
+        Isto é exatamente o que a Malu recebe no <code>system message</code> a cada chamada à API.
+      </p>
+      <details>
+        <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 0;">
+          Ver prompt renderizado (<%= @full_prompt.length %> chars)
+        </summary>
+        <pre class="prompt-preview"><%= @full_prompt %></pre>
+      </details>
+    </div>
+
+    <div class="card" style="margin-top: 1rem;">
+      <h3 style="margin-top: 0;">💡 Como o prompt funciona</h3>
+      <ul style="font-size: 0.9rem; color: var(--color-ink-700); padding-left: 1.25rem; margin: 0;">
+        <li>Você define a personalidade, regras e formato de resposta no prompt acima.</li>
+        <li>A cada conversa, a Malu adiciona automaticamente:
+          <ul style="margin-top: 0.4rem;">
+            <li>📋 As <%= FaqEntry.published.count %> perguntas frequentes publicadas</li>
+            <li>📚 Os <%= KnowledgeArticle.published.count %> artigos publicados</li>
+            <li>🧭 Os <%= Sector.active.count %> setores ativos com palavras-chave</li>
+          </ul>
+        </li>
+        <li>Mude conteúdo dessas bases via menu <strong>FAQ</strong>, <strong>Base de conhecimento</strong> ou <strong>Direcionamento</strong>.</li>
+        <li>O retorno da IA precisa ser JSON. Mantenha as instruções do formato no prompt.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top: 1rem;">
+      <h3 style="margin-top: 0;">⚙️ Status técnico</h3>
+      <dl class="conv-meta">
+        <dt>OpenRouter configurado?</dt>
+        <dd><%= OpenRouter::Config.configured? ? "✅ Sim" : "❌ Não (usando fallback)" %></dd>
+        <dt>Modelo efetivo</dt>
+        <dd><code><%= @profile.effective_model %></code></dd>
+        <dt>Última atualização</dt>
+        <dd><%= l(@profile.updated_at, format: :long) %></dd>
+      </dl>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .profile-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 1100px) { .profile-grid { grid-template-columns: 1fr; } }
+  .prompt-editor {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    background: #fafdff;
+  }
+  .prompt-preview {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--color-ink-700);
+    background: var(--color-white);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-ink-100);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 480px;
+    overflow-y: auto;
+    margin: 0.75rem 0 0;
+  }
+</style>

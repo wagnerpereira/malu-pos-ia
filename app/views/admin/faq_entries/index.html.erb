@@ -1,0 +1,52 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Perguntas frequentes</h1>
+    <p>Edite as respostas que a Malu utiliza no atendimento público.</p>
+  </div>
+  <%= link_to "+ Nova pergunta", new_admin_faq_entry_path, class: "btn btn-primary" %>
+</div>
+
+<%= form_with url: admin_faq_entries_path, method: :get, local: true, class: "filter-bar" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Buscar pergunta...", class: "grow" %>
+  <%= f.select :category, options_for_select([["Todas as categorias", ""]] + @categories.map { |c| [c, c] }, params[:category]) %>
+  <%= f.submit "Filtrar", class: "btn btn-secondary" %>
+<% end %>
+
+<% if @faqs.any? %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Pergunta</th><th>Categoria</th><th>Status</th><th style="text-align:right">Útil</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% @faqs.each do |faq| %>
+          <tr>
+            <td>
+              <strong><%= faq.question %></strong>
+              <p style="margin: 0.25rem 0 0; color: var(--color-ink-500); font-size: 0.85rem;"><%= truncate(faq.answer, length: 90) %></p>
+            </td>
+            <td><span class="pill pill-sky"><%= faq.category %></span></td>
+            <td>
+              <% if faq.published %>
+                <span class="pill pill-mint">Publicada</span>
+              <% else %>
+                <span class="pill pill-warning">Rascunho</span>
+              <% end %>
+            </td>
+            <td style="text-align:right"><strong>👍 <%= faq.helpful_count %></strong></td>
+            <td style="text-align:right">
+              <%= link_to "Editar", edit_admin_faq_entry_path(faq), class: "btn btn-ghost btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+<% else %>
+  <div class="empty-state">
+    <h3>Nenhuma pergunta cadastrada</h3>
+    <p>Comece adicionando as dúvidas mais comuns dos beneficiários.</p>
+    <%= link_to "+ Adicionar primeira pergunta", new_admin_faq_entry_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

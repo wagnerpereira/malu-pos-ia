@@ -1,0 +1,10 @@
+<%
+  status = conversation.status
+  pill_class, label = case status
+  when :resolved then ["pill-mint", "Resolvido"]
+  when :redirected then ["pill-sky", "Encaminhado"]
+  when :ongoing then ["pill-warning", "Em andamento"]
+  else ["", "Encerrado"]
+  end
+%>
+<span class="pill <%= pill_class %>"><%= label %></span>

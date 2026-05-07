@@ -1,0 +1,26 @@
+pt-BR:
+  devise:
+    confirmations:
+      confirmed: "Sua conta foi confirmada com sucesso."
+      send_instructions: "Você receberá um email com instruções."
+    failure:
+      already_authenticated: "Você já está autenticado."
+      inactive: "Sua conta ainda não foi ativada."
+      invalid: "%{authentication_keys} ou senha inválidos."
+      timeout: "Sua sessão expirou. Faça login novamente."
+      unauthenticated: "Você precisa entrar para acessar essa página."
+    magic_links:
+      send_instructions: "Enviamos um link de acesso para o seu email. Confira a caixa de entrada!"
+      magic_link_invalid: "Link inválido ou expirado. Solicite um novo abaixo."
+    passwordless:
+      magic_link_sent: "Enviamos um link mágico para o email informado. Confira sua caixa de entrada."
+      magic_link_sent_paranoid: "Se uma conta existir com esse email, um link mágico foi enviado."
+      not_found_in_database: "Não encontramos uma conta com esse email."
+    sessions:
+      signed_in: "Login realizado."
+      signed_out: "Você saiu da sua conta."
+    timeouts:
+      inactive: "Sessão expirada."
+    mailer:
+      magic_link:
+        subject: "Seu link de acesso ao painel da Malu"

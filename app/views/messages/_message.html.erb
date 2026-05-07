@@ -1,0 +1,16 @@
+<div id="<%= dom_id(message) %>" class="message-row <%= message.role %>">
+  <% if message.role == "assistant" %>
+    <div class="malu-avatar malu-avatar-sm" aria-hidden="true">M</div>
+  <% end %>
+  <div>
+    <div class="message-bubble"><%= simple_format(message.content) %></div>
+    <% if message.sector && message.role == "assistant" %>
+      <div class="sector-callout">
+        <h4>📍 Encaminhar para <%= message.sector.name %></h4>
+        <div>📞 <%= message.sector.contact_phone %> · 📧 <%= message.sector.contact_email %></div>
+        <small style="opacity: 0.85;"><%= message.sector.business_hours %></small>
+      </div>
+    <% end %>
+    <div class="message-time"><%= l(message.created_at, format: :short) %></div>
+  </div>
+</div>

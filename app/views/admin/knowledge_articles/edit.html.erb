@@ -1,0 +1,10 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Editar artigo</h1>
+    <p>Mudanças aqui são imediatamente aplicadas no contexto da Malu.</p>
+  </div>
+  <%= button_to "Excluir", admin_knowledge_article_path(@article), method: :delete,
+      class: "btn btn-danger btn-sm",
+      data: { turbo_confirm: "Excluir definitivamente este artigo?" } %>
+</div>
+<%= render "form", article: @article %>

@@ -1,0 +1,48 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Base de conhecimento</h1>
+    <p>Artigos detalhados sobre planos, normas e procedimentos. A Malu consulta esses textos para respostas mais elaboradas.</p>
+  </div>
+  <%= link_to "+ Novo artigo", new_admin_knowledge_article_path, class: "btn btn-primary" %>
+</div>
+
+<%= form_with url: admin_knowledge_articles_path, method: :get, local: true, class: "filter-bar" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Buscar por título ou conteúdo...", class: "grow" %>
+  <%= f.select :category, options_for_select([["Todas as categorias", ""]] + @categories.map { |c| [c, c] }, params[:category]) %>
+  <%= f.submit "Filtrar", class: "btn btn-secondary" %>
+<% end %>
+
+<% if @articles.any? %>
+  <div class="features">
+    <% @articles.each do |article| %>
+      <article class="feature-card">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+          <span class="pill pill-sky"><%= article.category %></span>
+          <% if article.published %>
+            <span class="pill pill-mint">Publicado</span>
+          <% else %>
+            <span class="pill pill-warning">Rascunho</span>
+          <% end %>
+        </div>
+        <h3 style="margin: 0 0 0.5rem;"><%= article.title %></h3>
+        <p style="font-size: 0.92rem; color: var(--color-ink-500);"><%= truncate(article.summary || article.content, length: 140) %></p>
+        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.75rem 0;">
+          <% article.tag_list.each do |tag| %>
+            <span class="pill"><%= tag %></span>
+          <% end %>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+          <small>Atualizado <%= l(article.updated_at, format: :short) %></small>
+          <%= link_to "Editar →", edit_admin_knowledge_article_path(article), class: "btn btn-ghost btn-sm" %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+  <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+<% else %>
+  <div class="empty-state">
+    <h3>Nenhum artigo na base ainda</h3>
+    <p>Crie artigos com explicações mais aprofundadas — elas alimentam respostas mais ricas da Malu.</p>
+    <%= link_to "+ Criar primeiro artigo", new_admin_knowledge_article_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

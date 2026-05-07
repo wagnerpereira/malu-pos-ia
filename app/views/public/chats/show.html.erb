@@ -1,0 +1,40 @@
+<% @page_title = "Conversar com a Malu" %>
+
+<div class="chat-shell">
+  <div class="chat-header">
+    <div class="malu-avatar">M</div>
+    <div class="meta">
+      <h3>Malu</h3>
+      <span class="status">Online · respondendo agora</span>
+    </div>
+    <%= button_to close_chat_path, method: :post, class: "btn btn-ghost btn-sm",
+        data: { turbo_confirm: "Encerrar a conversa? Sua dúvida foi resolvida?" } do %>
+      Encerrar
+    <% end %>
+  </div>
+
+  <div id="chat-window" class="chat-window" data-controller="chat" data-chat-target="window">
+    <%= render partial: "messages/message", collection: @conversation.messages, as: :message %>
+    <div id="chat-typing-slot"></div>
+  </div>
+
+  <% if @conversation.messages.from_user.empty? %>
+    <div class="suggestions">
+      <% @suggestions.each do |s| %>
+        <%= form_with url: chat_path, method: :post, local: true, class: "inline-form" do |f| %>
+          <%= f.hidden_field :message, value: s %>
+          <button type="submit" class="suggestion-chip"><%= s %></button>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form_with url: chat_path, method: :post, class: "chat-composer", id: "chat-form",
+      data: { controller: "chat-form", action: "submit->chat-form#submitted turbo:submit-end->chat-form#reset" } do |f| %>
+    <%= f.text_area :message, placeholder: "Digite sua mensagem...", rows: 1, autofocus: true, autocomplete: "off",
+        data: { chat_form_target: "input", action: "keydown.enter->chat-form#submit" } %>
+    <button type="submit" aria-label="Enviar mensagem">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+    </button>
+  <% end %>
+</div>

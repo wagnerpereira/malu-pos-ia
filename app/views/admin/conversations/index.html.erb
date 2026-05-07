@@ -1,0 +1,50 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Conversas</h1>
+    <p>Histórico completo dos atendimentos da Malu.</p>
+  </div>
+</div>
+
+<%= form_with url: admin_conversations_path, method: :get, local: true, class: "filter-bar" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Buscar por mensagem ou beneficiário", class: "grow" %>
+  <%= f.select :resolution, options_for_select([["Todos os desfechos", ""]] + @resolutions.to_a, params[:resolution]) %>
+  <%= f.select :sector_id, options_for_select([["Todos os setores", ""]] + @sectors.map { |s| [s.name, s.id] }, params[:sector_id]) %>
+  <%= f.submit "Filtrar", class: "btn btn-secondary" %>
+<% end %>
+
+<% if @conversations.any? %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Quando</th>
+          <th>Beneficiário</th>
+          <th>Status</th>
+          <th>Setor</th>
+          <th>Cidade / UF</th>
+          <th>Mensagens</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @conversations.each do |conv| %>
+          <tr>
+            <td><%= l(conv.started_at, format: :short) %></td>
+            <td><%= conv.beneficiary_name.presence || "Visitante" %></td>
+            <td><%= render "status_pill", conversation: conv %></td>
+            <td><%= conv.sector&.name || "—" %></td>
+            <td><%= conv.location_city %><%= " · #{conv.location_state}" if conv.location_state.present? %></td>
+            <td><%= conv.messages.size %></td>
+            <td><%= link_to "Ver →", admin_conversation_path(conv) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+<% else %>
+  <div class="empty-state">
+    <h3>Sem conversas no filtro</h3>
+    <p>Ajuste os filtros ou aguarde novos contatos chegarem.</p>
+  </div>
+<% end %>

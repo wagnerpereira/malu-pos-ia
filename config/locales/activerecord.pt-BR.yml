@@ -1,0 +1,46 @@
+pt-BR:
+  activerecord:
+    models:
+      faq_entry: "Pergunta frequente"
+      knowledge_article: "Artigo da base"
+      sector: "Setor"
+      conversation: "Conversa"
+      message: "Mensagem"
+      user: "Gestor"
+    attributes:
+      faq_entry:
+        question: "Pergunta"
+        answer: "Resposta"
+        category: "Categoria"
+        position: "Posição"
+        published: "Publicada"
+        helpful_count: "Curtidas"
+      knowledge_article:
+        title: "Título"
+        summary: "Resumo"
+        content: "Conteúdo"
+        category: "Categoria"
+        tags: "Tags"
+        published: "Publicado"
+        slug: "Identificador"
+      sector:
+        name: "Nome"
+        slug: "Identificador"
+        description: "Descrição"
+        contact_email: "Email"
+        contact_phone: "Telefone"
+        business_hours: "Horário"
+        keywords: "Palavras-chave"
+        active: "Ativo"
+      conversation:
+        beneficiary_name: "Nome do beneficiário"
+        location_city: "Cidade"
+        location_state: "UF"
+      user:
+        email: "Email"
+        name: "Nome"
+    errors:
+      messages:
+        blank: "não pode ficar em branco"
+        taken: "já está em uso"
+        invalid: "não é válido"

@@ -1,0 +1,25 @@
+<%= simple_form_for [:admin, faq_entry], html: { class: "card" } do |f| %>
+  <%= f.error_notification %>
+
+  <div class="form-group">
+    <%= f.input :question, label: "Pergunta", input_html: { placeholder: "Ex: Quais são os horários de atendimento?" } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :answer, as: :text, input_html: { rows: 7 }, hint: "Use parágrafos curtos. A Malu vai responder com este texto." %>
+  </div>
+
+  <div class="form-row">
+    <%= f.input :category, collection: FaqEntry::CATEGORIES, include_blank: false %>
+    <%= f.input :position, hint: "Ordem de exibição (menor primeiro)" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :published, as: :boolean, inline_label: "Visível na página pública e usada pela Malu" %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancelar", admin_faq_entries_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

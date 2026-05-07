@@ -1,0 +1,11 @@
+Olá <%= @resource.display_name %>!
+
+Você solicitou um link de acesso ao painel administrativo da Malu.
+
+Acesse aqui: <%= user_magic_link_url(user: { email: @resource.email, token: @token }) %>
+
+O link expira em <%= Devise.passwordless_login_within.inspect %>.
+
+Se você não solicitou esse acesso, pode ignorar este email com tranquilidade.
+
+— Ficticiodonto · Painel da Malu

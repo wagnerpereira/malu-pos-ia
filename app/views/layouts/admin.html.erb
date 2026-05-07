@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title>Admin · Malu - Ficticiodonto</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "tokens", "base", "components", "public", "admin", "chat", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="app-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="brand">
+          <%= render "shared/malu_logo" %>
+          <div>
+            <%= link_to "Malu", admin_root_path %>
+            <small>Painel do gestor</small>
+          </div>
+        </div>
+        <nav>
+          <span class="nav-section">Operação</span>
+          <%= link_to admin_root_path, class: ("active" if controller_path == "admin/dashboards") do %>
+            <span class="icon">📊</span> Dashboard
+          <% end %>
+          <%= link_to admin_conversations_path, class: ("active" if controller_path == "admin/conversations") do %>
+            <span class="icon">💬</span> Conversas
+          <% end %>
+
+          <span class="nav-section">Conteúdo</span>
+          <%= link_to edit_admin_malu_profile_path, class: ("active" if controller_path == "admin/malu_profiles") do %>
+            <span class="icon">🤖</span> Persona da Malu
+          <% end %>
+          <%= link_to admin_faq_entries_path, class: ("active" if controller_path == "admin/faq_entries") do %>
+            <span class="icon">❓</span> FAQ
+          <% end %>
+          <%= link_to admin_knowledge_articles_path, class: ("active" if controller_path == "admin/knowledge_articles") do %>
+            <span class="icon">📚</span> Base de conhecimento
+          <% end %>
+          <%= link_to admin_sectors_path, class: ("active" if controller_path == "admin/sectors") do %>
+            <span class="icon">🧭</span> Direcionamento
+          <% end %>
+
+          <span class="nav-section">Visualizar</span>
+          <%= link_to root_path, target: "_blank", rel: "noopener" do %>
+            <span class="icon">🌐</span> Ver site público
+          <% end %>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <% if current_user %>
+            <div class="user">
+              <div class="malu-avatar malu-avatar-sm"><%= current_user.display_name.to_s.first&.upcase %></div>
+              <div>
+                <strong><%= current_user.display_name %></strong>
+                <span style="font-size: 0.8rem;"><%= current_user.email %></span>
+              </div>
+            </div>
+            <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "btn btn-ghost btn-block btn-sm" %>
+          <% end %>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <% flash.each do |type, message| %>
+          <div class="flash flash-<%= type %>"><%= message %></div>
+        <% end %>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

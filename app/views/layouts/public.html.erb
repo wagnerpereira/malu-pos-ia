@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= [@page_title, "Malu - Ficticiodonto"].compact.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Malu, assistente virtual da Ficticiodonto.">
+    <meta name="theme-color" content="#8bd3f2">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "tokens", "base", "components", "public", "admin", "chat", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="app-body">
+    <div class="public-layout">
+      <header class="public-topbar">
+        <div class="container">
+          <div class="brand">
+            <%= render "shared/malu_logo" %>
+            <div>
+              <%= link_to "Malu", root_path %>
+              <small>Ficticiodonto · Cooperativa</small>
+            </div>
+          </div>
+          <nav class="public-nav">
+            <%= link_to "Início", root_path, class: ("active" if current_page?(root_path)) %>
+            <%= link_to "Falar com a Malu", chat_path, class: ("active" if current_page?(chat_path)) %>
+            <%= link_to "Perguntas frequentes", faqs_path, class: ("active" if current_page?(faqs_path)) %>
+            <%= link_to "Área do gestor", admin_root_path, class: "btn btn-secondary btn-sm" %>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <div class="container">
+          <% flash.each do |type, message| %>
+            <div class="flash flash-<%= type %>"><%= message %></div>
+          <% end %>
+          <%= yield %>
+        </div>
+      </main>
+
+      <footer class="public-footer">
+        <div class="container">
+          <div class="foot-grid">
+            <div>
+              <h4>Ficticiodonto</h4>
+              <p style="opacity: 0.85; max-width: 38ch;">Operadora cooperativa de saúde bucal. Atendimento humano e ágil para o seu sorriso.</p>
+              <p style="opacity: 0.6; font-size: 0.85rem;">CNPJ 00.000.000/0001-00 · ANS 999999</p>
+            </div>
+            <div>
+              <h4>Atendimento</h4>
+              <p style="opacity: 0.85;">Seg a Sex · 7h às 21h<br>Sáb · 8h às 16h<br>Plantão noturno emergência</p>
+            </div>
+            <div>
+              <h4>Canais</h4>
+              <p style="opacity: 0.85;">comercial@ficticiodonto.coop.br<br>financeiro@ficticiodonto.coop.br<br>sac@ficticiodonto.coop.br</p>
+            </div>
+          </div>
+          <div class="copyright">
+            © <%= Date.current.year %> Ficticiodonto. Esta é uma demonstração — dados e pessoas são fictícios.
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<div class="admin-topbar">
+  <div>
+    <h1>Editar pergunta</h1>
+    <p>Ajuste a resposta usada pela Malu no atendimento.</p>
+  </div>
+  <%= button_to "Excluir", admin_faq_entry_path(@faq_entry), method: :delete,
+      class: "btn btn-danger btn-sm",
+      data: { turbo_confirm: "Tem certeza? Essa ação não pode ser desfeita." } %>
+</div>
+<%= render "form", faq_entry: @faq_entry %>

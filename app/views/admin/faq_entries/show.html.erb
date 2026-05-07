@@ -1,0 +1,18 @@
+<div class="admin-topbar">
+  <div>
+    <h1><%= @faq_entry.question %></h1>
+    <p><span class="pill pill-sky"><%= @faq_entry.category %></span></p>
+  </div>
+  <%= link_to "Editar", edit_admin_faq_entry_path(@faq_entry), class: "btn btn-primary" %>
+</div>
+
+<div class="card">
+  <h3>Resposta</h3>
+  <%= simple_format(@faq_entry.answer) %>
+  <hr style="border: none; border-top: 1px solid var(--color-ink-100); margin: 1.5rem 0;">
+  <p style="color: var(--color-ink-500); font-size: 0.85rem;">
+    👍 <%= @faq_entry.helpful_count %> beneficiários acharam útil ·
+    <%= @faq_entry.published ? "Publicada" : "Rascunho" %> ·
+    Posição #<%= @faq_entry.position %>
+  </p>
+</div>

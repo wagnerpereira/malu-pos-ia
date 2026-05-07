@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title>Painel · Malu - Ficticiodonto</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "tokens", "base", "components", "public", "admin", "chat", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="app-body">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <% flash.each do |type, message| %>
+          <% next if type.to_s == "demo_magic_link" %>
+          <div class="flash flash-<%= type %>"><%= message %></div>
+        <% end %>
+        <%= yield %>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem;">
+          <%= link_to "← Voltar para o site", root_path %>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

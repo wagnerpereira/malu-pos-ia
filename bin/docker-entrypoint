@@ -1,0 +1,24 @@
+#!/bin/bash -e
+
+# Quando rodamos como root, ajustamos permissões do volume e dropamos pra usuário rails.
+# (Primeira inicialização no Fly: o volume é montado com owner root:root.)
+if [ "$(id -u)" = "0" ]; then
+  if [ -d /rails/storage ]; then
+    chown -R rails:rails /rails/storage
+  fi
+  exec runuser -u rails -- "$0" "$@"
+fi
+
+# Se for o server, prepara o DB e (se vazio) popula seeds
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare
+
+  if ./bin/rails runner 'Sector.exists? || exit(2)' 2>/dev/null; then
+    echo "[entrypoint] Banco já populado, pulando seeds."
+  else
+    echo "[entrypoint] Primeiro boot: rodando db:seed..."
+    ./bin/rails db:seed
+  fi
+fi
+
+exec "${@}"

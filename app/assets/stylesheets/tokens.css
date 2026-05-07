@@ -1,0 +1,41 @@
+:root {
+  --color-mint: #a5f4d9;
+  --color-sky: #8bd3f2;
+  --color-cyan: #96e1e6;
+
+  --color-mint-50: #e9fbf3;
+  --color-sky-50: #e6f5fc;
+  --color-cyan-50: #e6f6f8;
+
+  --color-mint-200: #beedd5;
+  --color-sky-200: #c8e6f6;
+  --color-cyan-200: #b8e8ec;
+
+  --color-ink-900: #11243a;
+  --color-ink-700: #2a4156;
+  --color-ink-500: #5b7187;
+  --color-ink-300: #9aaabd;
+  --color-ink-200: #c5d3df;
+  --color-ink-100: #e5ecf2;
+  --color-ink-50:  #f4f8fb;
+  --color-white:   #ffffff;
+
+  --color-success: #1f9d6a;
+  --color-warning: #d69b16;
+  --color-danger:  #d24a55;
+
+  --shadow-sm: 0 1px 2px rgba(17, 36, 58, 0.06);
+  --shadow-md: 0 6px 18px rgba(17, 36, 58, 0.08);
+  --shadow-lg: 0 18px 38px rgba(17, 36, 58, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body:    "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --gradient-soft: linear-gradient(135deg, var(--color-mint-50) 0%, var(--color-sky-50) 50%, var(--color-cyan-50) 100%);
+  --gradient-brand: linear-gradient(135deg, var(--color-sky) 0%, var(--color-cyan) 50%, var(--color-mint) 100%);
+}

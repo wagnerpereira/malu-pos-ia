@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink-700);
+  background: var(--gradient-soft);
+  line-height: 1.55;
+  font-size: 16px;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--color-ink-900);
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
+
+p  { margin: 0 0 1em; }
+small { color: var(--color-ink-500); }
+
+a {
+  color: var(--color-ink-900);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.15s ease;
+}
+a:hover { border-bottom-color: var(--color-sky); }
+
+img, svg { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.flash {
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  font-weight: 500;
+  border-left: 4px solid;
+}
+.flash-notice { background: var(--color-mint-50); border-color: var(--color-success); color: #14593f; }
+.flash-alert  { background: #fdecee; border-color: var(--color-danger); color: #862a32; }

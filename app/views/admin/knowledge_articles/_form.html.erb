@@ -1,0 +1,29 @@
+<%= simple_form_for [:admin, article], html: { class: "card" } do |f| %>
+  <%= f.error_notification %>
+
+  <div class="form-group">
+    <%= f.input :title, label: "Título", input_html: { placeholder: "Ex: Como funcionam os planos familiares" } %>
+  </div>
+
+  <div class="form-row">
+    <%= f.input :category, collection: KnowledgeArticle::CATEGORIES, include_blank: false %>
+    <%= f.input :tags, hint: "Separadas por vírgula. Ex: planos, familiar, ortodontia", input_html: { value: article.tag_list.join(", ") } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :summary, as: :text, input_html: { rows: 3 }, hint: "Resumo curto (até 200 caracteres)." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :content, as: :text, input_html: { rows: 12 }, hint: "Texto completo do artigo. Use markdown simples." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :published, as: :boolean, inline_label: "Visível para a Malu" %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancelar", admin_knowledge_articles_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>
