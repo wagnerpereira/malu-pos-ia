@@ -29,7 +29,7 @@ gem "pundit"
 # UI / views
 gem "view_component"
 gem "simple_form"
-gem "pagy", "~> 9"
+gem "pagy", "~> 43"
 gem "draper"
 gem "breadcrumbs_on_rails"
 
